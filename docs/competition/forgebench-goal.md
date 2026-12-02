@@ -4,7 +4,7 @@
 
 ## North Star and release scorecard
 
-**North Star: count of distinct, judge-ready task packages on the official pinned input.** The final local Click set has **5 / 5 technically verified** across 21 audited trials with zero infrastructure errors. The **judge-ready count is 0 / 5** pending teammate sign-off on the final branch and judge-facing artifacts. FlashNotes is **1 validated private rehearsal package**. [Final local evidence matrix](</Volumes/ForgeBenchRuns/runs/click-final-source.7jrx5jus/handoff-audit.json>)
+**North Star: count of distinct, judge-ready task packages on the official pinned input.** The final local Click set has **5 / 5 technically verified** across 21 audited trials with zero infrastructure errors. The **judge-ready count is 0 / 5** pending public access and final judge-facing artifacts. FlashNotes is **1 validated private rehearsal package**. [Final local evidence matrix](</Volumes/ForgeBenchRuns/runs/click-final-source.7jrx5jus/handoff-audit.json>)
 
 **Guardrails:** 0 regressions, 0 unaccounted infrastructure failures or skipped release controls, 100% of release acceptance criteria mapped to tests, and no claims beyond the supported profile. Track attempted → declined → validated separately from the North Star so template-heavy or duplicate tasks cannot inflate it.
 

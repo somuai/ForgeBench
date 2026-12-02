@@ -1,0 +1,7 @@
+image: python:3.13
+stages:
+  - verify
+verify:
+  stage: verify
+  script:
+    - sh scripts/ci-check.sh
