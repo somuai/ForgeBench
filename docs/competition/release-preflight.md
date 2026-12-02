@@ -1,6 +1,6 @@
 # Coding Task Factory release preflight
 
-**Current disposition:** Soumyajit confirmed that the team approved the specifications and identified the final branch as main. On Dec 2, `git ls-remote --heads origin main master` returned only `master` at `6f7fac8d66d127d4ea5e1d019ca0a9b9c79c178b`. The current checkout contains uncommitted changes beyond that base, including the Click implementation. The available remote branch therefore has not been verified as the audited build. The local Click candidate passed all five package gates. [Final local evidence matrix](</Volumes/ForgeBenchRuns/runs/click-final-source.7jrx5jus/handoff-audit.json>)
+**Current disposition:** The five Click packages passed their local technical gates. Soumyajit approved the specifications. The verified source is on private `master` at `8d77f9b4137a747c03af1acdb98324c81767e395`. GitHub Actions passed on the isolated CI branch at `b27e0632025e7d670117e3a82183a87c68fde86b`. Public access, final presentation and recording remain open.
 
 ## Judge-ready acceptance gates
 
@@ -11,7 +11,7 @@
 | Validity | Correct reference passes; unchanged base fails the intended feature checks; no-op and realistic wrong solutions are rejected; prior behavior stays green. | Click: five references scored 1, five no-ops scored 0, and all eleven known-wrong controls scored below 1. Each reference passed 2,434 regression and two feature cases. FlashNotes: six feature checks and 133 regressions passed on the reference. |
 | Task diversity | Multiple packages with materially different requirements and evidence. | Five distinct Click behaviors passed host replay and Docker generation, with separate first-run and revised Harbor records. |
 | Test independence | Feature and regression behavior reviewed separately; supported grading boundary verified and limitations stated. | Both profiles configure a separate Harbor verifier. The Click export also sets both phases to `no-network`. Application code still executes with pytest inside the verifier. The evidence supports controlled functional grading. |
-| Publication | Public source and demo can be opened signed out. Retain applicable upstream notices and keep private artifacts out of the judge-facing copy. | Soumyajit reports the branch is final. The branch identity and public links have not been checked in this checkout. Current captured exports are private. |
+| Publication | Public source and demo can be opened signed out. Retain applicable upstream notices and keep private artifacts out of the judge-facing copy. | The audited source is on private master. Public visibility and the signed-out link check remain for Soumyajit. |
 | Submission | Select Track 1, supply prototype brief, stack, public repository link, demo video link, and official-template solution PDF at most 5 MB. Save portal receipt. | Open. Internal target Dec 6, 8 PM IST. |
 
 - [India rubric](https://hack2skill.com/event/innodata/?sectionid=6aee18049be15aea6703ac81)

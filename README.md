@@ -6,7 +6,7 @@ The verified input commit is `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. The ver
 
 On a local Linux ARM64 Docker engine, Harbor 0.25.0 checked the five exports in 21 audited trials. All five references scored 1, all five unchanged baselines scored 0, and all eleven known-wrong controls scored below 1. Each trial reported 2,461 cases, including 25 upstream platform skips. The Docker reference suites passed 2,434 required regression cases and two feature cases each.
 
-The Click generator uses repository-specific deterministic recipes. The verifier runs application code and pytest in the same verifier environment. The captured trials use controlled implementations. The portable bootstrap was checked through discovery and re-export on the local Mac. A separate judge host has not yet been tested.
+The Click generator uses repository-specific deterministic recipes. The verifier runs application code and pytest in the same verifier environment. The original plan’s independently protected test and reward boundary remains unverified, so these results establish controlled functional behavior only. The captured trials use controlled implementations. The portable bootstrap was checked through discovery and re-export on the local Mac. A separate judge host has not yet been tested.
 
 ## Captured evidence
 

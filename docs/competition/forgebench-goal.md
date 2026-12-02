@@ -10,7 +10,7 @@
 
 **Reports in hand:** engineering audit (including teammate baseline preservation and Mac reruns), release preflight, SSD Harbor artifacts for the revised rehearsal package, corrected control-staging evidence, [system design and release scope](release-scope.md), and [recording run-of-show](recording-run-of-show.md). The CLI and Markdown reports are the demo surface.
 
-**Current decision:** GO for private rehearsal. Soumyajit confirms that the team finalized the branch and approved the specifications and will handle the remaining work. The current local checkout does not identify that final branch, so its correspondence to the audited source and its judge-facing links remain unverified. [India kit](india-kit.md) · [Team handoff](release-preflight.md#team-handoff)
+**Current decision:** GO for private rehearsal. The verified source is on private `master` at `8d77f9b4137a747c03af1acdb98324c81767e395`. GitHub Actions passed on isolated branch commit `b27e0632025e7d670117e3a82183a87c68fde86b`. The official handoff remains open pending public access, the final presentation and recording. [India kit](india-kit.md) · [Team handoff](release-preflight.md#team-handoff)
 
 **Source of truth:** Local `review/mac-validation` at base `6f7fac8` plus reviewed changes. See [engineering audit](engineering-audit.md) and [release preflight](release-preflight.md). Keep the existing teammate test and evidence set intact, keep new artifacts on the SSD, and separate historical baselines from new results. No publication or submission without appropriate approval.
 
