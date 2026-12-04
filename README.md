@@ -38,6 +38,20 @@ Each trial reported 2,461 cases, including 25 upstream platform skips. The Echo 
 
 The [release preflight](docs/competition/release-preflight.md), [organizer contract](docs/competition/india-kit.md) and [engineering audit](docs/competition/engineering-audit.md) explain provenance, test coverage and open handoff gates. The local source candidate and evidence need a final revision-to-artifact reconciliation before publication or submission.
 
+## Judge quick check
+
+Open [Captured audit](web/captured-console.html) directly from your checkout in a browser. It works offline from the bundled Click summary. The table shows the earlier controlled trials.
+
+To generate and score Echo on your machine, run this from the root of the clean checkout at the exact SHA provided with the handoff. Substitute that full SHA:
+
+```sh
+python3 scripts/judge-smoke.py --release FULL_HANDOFF_SHA --out ../judge-output
+```
+
+Choose an output directory outside the checkout, or replace `../judge-output` with an absolute path to such a directory. Each attempt creates a new run directory. It needs Python 3.12+, Git, uv, Linux Docker and at least 7 GiB free on both the system and output volumes. The bootstrap installs Python 3.13 environments and may need network access for dependencies and images. The Track 1 validator runs the reference, unchanged baseline and both Echo semantic controls.
+
+Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 1). Counts are ordered as feature passes, required feature cases, regression passes, required regressions and tests reported. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
+
 ## Quickstart
 
 The CLI requires Python 3.12 or newer. The reproducibility path below uses Python 3.13, [uv](https://docs.astral.sh/uv/), Git, and a Linux Docker engine. macOS users can run the Linux engine through Docker Desktop. Dependency installation and uncached images require network access. Use a dedicated writable output directory with sufficient disk space; preserve existing runs and do not reuse a live Harbor jobs directory.
