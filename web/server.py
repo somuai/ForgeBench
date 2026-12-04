@@ -22,12 +22,11 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "web" / "dist"
-SSD = Path("/Volumes/ForgeBenchRuns")
+SSD = Path(os.environ.get("FORGEBENCH_DASHBOARD_HOME", ROOT / ".forgebench-dashboard")).expanduser().resolve()
 RUNS = SSD / "runs" / "dashboard-analysis"
-CHECKOUT = SSD / "runs" / "forgebench-team-handoff.pBoldM" / "replay" / "click-track1.wMq5lN" / "click"
-ORIGINAL_SAVED = SSD / "runs" / "click-final-source.7jrx5jus" / "handoff-audit.json"
+CHECKOUT = Path(os.environ.get("FORGEBENCH_CLICK_CHECKOUT", SSD / "click")).expanduser().resolve()
 BUNDLED_SAVED = ROOT / "web" / "data" / "click-audit-sanitized.json"
-SAVED = ORIGINAL_SAVED if ORIGINAL_SAVED.is_file() else BUNDLED_SAVED
+SAVED = BUNDLED_SAVED
 SAVED_SHA256 = "2fd93df4468186d5da9efb4c58de3f837e75182df3891b07f3e0476d8474a2d1"
 BUNDLED_SHA256 = "e346be5a8d7c713964dd565aa6481380c0a3eefd98c18f3f72205bfd1f86d82b"
 TRUSTED_MANIFEST = ROOT / "web" / "trusted-audits.json"
@@ -43,14 +42,14 @@ def now() -> str:
 
 def storage_ready() -> bool:
     try:
-        return SSD.is_dir() and SSD.stat().st_dev != Path("/").stat().st_dev
+        return SSD.is_dir()
     except OSError:
         return False
 
 
 def preflight() -> tuple[bool, str]:
     if not storage_ready():
-        return False, "Connect the ForgeBenchRuns SSD."
+        return False, "Dashboard work directory unavailable; use captured evidence."
     if not CHECKOUT.joinpath(".git").is_dir():
         return False, "The pinned Click checkout is unavailable."
     try:
@@ -120,6 +119,7 @@ def _run_worker(job_id: str, lock_fd: int) -> None:
         [sys.executable, "-m", "forgebench.cli", "discover", "validate", str(directory / "discover")],
     ]
     try:
+        (SSD / "tmp").mkdir(parents=True, exist_ok=True)
         with (directory / "output.log").open("w", encoding="utf-8") as log:
             for command in commands:
                 subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT,
