@@ -1,0 +1,296 @@
+{
+  "infrastructure_errors": 0,
+  "input_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "packages": [
+    {
+      "feature": "F-00beaac1b4",
+      "harbor_export_digest": "sha256:2a2d961c55cf74dc26f18792c066effc4329805eaf1c688ceb5d4c017a29e3c1",
+      "task": "click__F-00beaac1b4__click-parameter-sources",
+      "trials": [
+        {
+          "case": "oracle",
+          "feature_passes": 2,
+          "regression_passes": 2434,
+          "reward": 1.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "nop",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:return-mutable-state",
+          "feature_passes": 1,
+          "regression_passes": 2434,
+          "reward": 0.5,
+          "test_counts": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:exclude-selected-source",
+          "feature_passes": 1,
+          "regression_passes": 2434,
+          "reward": 0.5,
+          "test_counts": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:discard-unfiltered-sources",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        }
+      ]
+    },
+    {
+      "feature": "F-19dcac5d9c",
+      "harbor_export_digest": "sha256:072e70a9d1f5b573daed1bfa69baa69c996c737e1c9208d318ee52038982581f",
+      "task": "click__F-19dcac5d9c__click-echo-terminator",
+      "trials": [
+        {
+          "case": "oracle",
+          "feature_passes": 2,
+          "regression_passes": 2434,
+          "reward": 1.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "nop",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:discard-terminator",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:ignore-no-newline",
+          "feature_passes": 1,
+          "regression_passes": 1971,
+          "reward": 0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 464,
+            "skipped": 25,
+            "tests": 2461
+          }
+        }
+      ]
+    },
+    {
+      "feature": "F-901f00121d",
+      "harbor_export_digest": "sha256:3951486025b87195be29459ca1f132af720492447a578283f73772c594140095",
+      "task": "click__F-901f00121d__click-prefix-help",
+      "trials": [
+        {
+          "case": "oracle",
+          "feature_passes": 2,
+          "regression_passes": 2434,
+          "reward": 1.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "nop",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:discard-prefix",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:strip-full-name",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        }
+      ]
+    },
+    {
+      "feature": "F-a9bb2a4447",
+      "harbor_export_digest": "sha256:5be5e019e93c39d0f69ff17ff3cf561ada82a835d2bdf2df10f7842627213492",
+      "task": "click__F-a9bb2a4447__click-iso8601",
+      "trials": [
+        {
+          "case": "oracle",
+          "feature_passes": 2,
+          "regression_passes": 2434,
+          "reward": 1.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "nop",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:ignore-offset",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:use-date-only",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        }
+      ]
+    },
+    {
+      "feature": "F-afa48710a2",
+      "harbor_export_digest": "sha256:3f8628603e4292836b491c38ed725a7de17cec4d9f12a737634347b9df5cd3d1",
+      "task": "click__F-afa48710a2__click-confirm-budget",
+      "trials": [
+        {
+          "case": "oracle",
+          "feature_passes": 2,
+          "regression_passes": 2434,
+          "reward": 1.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 0,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "nop",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:one-extra-attempt",
+          "feature_passes": 1,
+          "regression_passes": 2434,
+          "reward": 0.5,
+          "test_counts": {
+            "errors": 0,
+            "failures": 1,
+            "skipped": 25,
+            "tests": 2461
+          }
+        },
+        {
+          "case": "semantic:one-fewer-attempt",
+          "feature_passes": 0,
+          "regression_passes": 2434,
+          "reward": 0.0,
+          "test_counts": {
+            "errors": 0,
+            "failures": 2,
+            "skipped": 25,
+            "tests": 2461
+          }
+        }
+      ]
+    }
+  ],
+  "source_audit_sha256": "2fd93df4468186d5da9efb4c58de3f837e75182df3891b07f3e0476d8474a2d1",
+  "technical_packages_verified": 5,
+  "trials_verified": 21
+}

@@ -25,8 +25,11 @@ DIST = ROOT / "web" / "dist"
 SSD = Path("/Volumes/ForgeBenchRuns")
 RUNS = SSD / "runs" / "dashboard-analysis"
 CHECKOUT = SSD / "runs" / "forgebench-team-handoff.pBoldM" / "replay" / "click-track1.wMq5lN" / "click"
-SAVED = SSD / "runs" / "click-final-source.7jrx5jus" / "handoff-audit.json"
+ORIGINAL_SAVED = SSD / "runs" / "click-final-source.7jrx5jus" / "handoff-audit.json"
+BUNDLED_SAVED = ROOT / "web" / "data" / "click-audit-sanitized.json"
+SAVED = ORIGINAL_SAVED if ORIGINAL_SAVED.is_file() else BUNDLED_SAVED
 SAVED_SHA256 = "2fd93df4468186d5da9efb4c58de3f837e75182df3891b07f3e0476d8474a2d1"
+BUNDLED_SHA256 = "e346be5a8d7c713964dd565aa6481380c0a3eefd98c18f3f72205bfd1f86d82b"
 TRUSTED_MANIFEST = ROOT / "web" / "trusted-audits.json"
 TRUSTED_MANIFEST_SHA256 = "9316f59ad288b2cd2b7225db810880bfe29d8fa9a8adc182011b1b2eb4d1c00c"
 COMMIT = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
@@ -138,7 +141,7 @@ def trusted_audit_hashes() -> set[str]:
 
     A missing or altered manifest cannot add trust; the original audit remains pinned.
     """
-    trusted = {SAVED_SHA256}
+    trusted = {SAVED_SHA256, BUNDLED_SHA256}
     try:
         contents = TRUSTED_MANIFEST.read_bytes()
         if hashlib.sha256(contents).hexdigest() != TRUSTED_MANIFEST_SHA256:
@@ -166,6 +169,8 @@ def saved_runs() -> list[dict]:
             return []
         data = json.loads(content)
         if not isinstance(data, dict) or data.get("input_commit") != COMMIT:
+            return []
+        if audit_hash == BUNDLED_SHA256 and data.get("source_audit_sha256") != SAVED_SHA256:
             return []
         packages = data["packages"]
         if (not isinstance(packages, list) or not 1 <= len(packages) <= 50
@@ -220,13 +225,14 @@ def saved_runs() -> list[dict]:
             for package in packages
         ]
         snapshot_id = audit_hash
-        is_original = audit_hash == SAVED_SHA256
+        is_original = audit_hash in {SAVED_SHA256, BUNDLED_SHA256}
         return [{"id": "saved-click-validation", "preset": "click-captured", "status": "succeeded",
                  "started_at": "2026-12-02" if is_original else None,
                  "summary": "Captured Click Harbor validation from Dec 2." if is_original
                             else "Captured Click Harbor validation; capture date not recorded.",
                  "report": {"packages": data["technical_packages_verified"], "trials": data["trials_verified"],
                             "infrastructure_errors": data["infrastructure_errors"],
+                            "source_audit_sha256": SAVED_SHA256 if audit_hash == BUNDLED_SHA256 else None,
                             "snapshot_id": snapshot_id, "package_rewards": package_rewards}}]
     except (OSError, ValueError, KeyError, TypeError):
         return []

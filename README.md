@@ -104,7 +104,7 @@ The output directory contains the analysis, candidate list, generated task packa
 
 ## Captured evidence dashboard
 
-The [local dashboard](web/README.md) uses OpenUI components to inspect a known, hash-checked captured audit. It runs on loopback and labels saved results as captured, not live. The original audit is not bundled here; use `--audit` to point the server to an authorized local copy. It must still pass the trusted hash check. The local interface is a prototype; full visual and interaction parity remain unverified. The CLI remains the task-generation engine.
+The [local dashboard](web/README.md) uses OpenUI components to inspect known, hash-checked captured evidence. It runs on loopback and labels saved results as captured, not live. A path-free summary is included for local viewing; the original audit is not bundled. Use `--audit` to point the server to an authorized local copy of the original. Both files must pass their own trusted hash checks. The local interface is a prototype; full visual and interaction parity remain unverified. The CLI remains the task-generation engine.
 
 ## Limitations
 
