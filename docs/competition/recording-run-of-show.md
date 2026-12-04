@@ -4,6 +4,19 @@
 
 **Recording decision:** The official-input version requires a GO at the freeze. The verified FlashNotes sequence below is ready for private rehearsal. If the official Click gates remain open at freeze, use this sequence for a clearly labeled controlled demo and report the verified official count separately. A GO requires the frozen build ID, a clean reproduction, the required count of distinct validated packages, the release-scope decision and cleared recording material.
 
+## Current Click rehearsal Dec 5
+
+The following three-minute sequence is for rehearsal while the public handoff is NO-GO. It supersedes older machine-specific commands below for the Click demonstration. Do not start a Harbor run if the system or output volume has less than 7 GiB free or another run is active.
+
+| Time | Show | Say |
+|---|---|---|
+| 0:00–0:35 | README and pinned Click SHA `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | “ForgeBench analyzes a pinned repository and generates supported coding tasks with feature and regression checks.” |
+| 0:35–1:15 | The documented smoke command and the completed **Your run** receipt | “This completed local run used Harbor 0.25.0. The reference scored 1 and the no-op scored 0; both passed 2,434 required regression tests.” |
+| 1:15–2:20 | Open `web/captured-console.html` directly from the checkout and scroll to the Echo rows | “This is the earlier captured audit, not a live run. The ignore-no-newline control lost 463 regression passes and scored 0.” |
+| 2:20–3:00 | Captured five-task table and limitations | “The prior audit covers five tasks and 21 controlled trials. Seventeen trials were reused with byte-identical exports and four were fresh for the corrected ISO task. Application code and pytest share the verifier runtime.” |
+
+The standalone audit is an offline fixed table. The completed smoke report belongs to `612f3de`; show its exact revision and label it separately from any later dashboard-only or documentation changes. If the report cannot be opened or a live step is slow, show the saved receipt and captured audit with their dates rather than claiming a fresh result. Check video playback and final links after recording; do not imply the unapproved public handoff is complete.
+
 ## Around three minutes on screen
 
 | Time | Show | Say |

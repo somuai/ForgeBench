@@ -4,15 +4,15 @@
 
 ## North Star and release scorecard
 
-**North Star: count of distinct, judge-ready task packages on the official pinned input.** The final local Click set has **5 / 5 technically verified** across 21 audited trials with zero infrastructure errors. The **judge-ready count is 0 / 5** pending teammate sign-off on the final branch and judge-facing artifacts. FlashNotes is **1 validated private rehearsal package**. [Final local evidence matrix](</Volumes/ForgeBenchRuns/runs/click-final-source.7jrx5jus/handoff-audit.json>)
+**North Star: count of distinct, judge-ready task packages on the official pinned input.** The earlier Click set has **5 / 5 technically verified** across 21 audited trials with zero infrastructure errors: 17 trials reused for byte-identical exports and four fresh trials for the corrected ISO export. The **judge-ready count is 0 / 5** while the exact public release and handoff gates remain open. A later clean local Echo smoke separately passed reference and no-op on commit `612f3ded8cc333c90c90a31deb42c88317b41cc1`. FlashNotes is **1 validated private rehearsal package**. [Captured audit](../../web/captured-console.html)
 
 **Guardrails:** 0 regressions, 0 unaccounted infrastructure failures or skipped release controls, 100% of release acceptance criteria mapped to tests, and no claims beyond the supported profile. Track attempted → declined → validated separately from the North Star so template-heavy or duplicate tasks cannot inflate it.
 
 **Reports in hand:** engineering audit (including teammate baseline preservation and Mac reruns), release preflight, SSD Harbor artifacts for the revised rehearsal package, corrected control-staging evidence, [system design and release scope](release-scope.md), and [recording run-of-show](recording-run-of-show.md). The CLI and Markdown reports are the demo surface.
 
-**Current decision:** GO for private rehearsal. Soumyajit confirms that the team finalized the branch and approved the specifications and will handle the remaining work. The current local checkout does not identify that final branch, so its correspondence to the audited source and its judge-facing links remain unverified. [India kit](india-kit.md) · [Team handoff](release-preflight.md#team-handoff)
+**Current decision:** GO for private rehearsal; NO-GO for submission handoff. Soumyajit confirmed the contributors approved distribution of their contributions and five Click samples with upstream notices. Exact release target and revision, final notices, independent judge checkout, final PDF and recorded video still need verification. The two public repositories have different histories and neither is assumed to contain the local candidate. [India kit](india-kit.md) · [Current rehearsal](recording-run-of-show.md#current-click-rehearsal-dec-5)
 
-**Source of truth:** Local `review/mac-validation` at base `6f7fac8` plus reviewed changes. See [engineering audit](engineering-audit.md) and [release preflight](release-preflight.md). Keep the existing teammate test and evidence set intact, keep new artifacts on the SSD, and separate historical baselines from new results. No publication or submission without appropriate approval.
+**Source of truth:** Use the exact candidate revision and its receipt at handoff; the fresh Echo smoke was run on `612f3de`, while later dashboard and documentation changes require their own review. See [engineering audit](engineering-audit.md) and [release preflight](release-preflight.md). Preserve teammate tests and prior evidence and distinguish captured results from fresh runs. Judges use their own Docker-visible local directory. No publication or submission without appropriate approval.
 
 | Phase | Target (IST) | Deliverable and exit gate | State |
 |---|---|---|---|
