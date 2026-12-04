@@ -144,7 +144,7 @@ def main():
         check("harbor-pin", command("harbor-version", harbor, "--version") == "0.25.0")
         result["harbor_version"] = "0.25.0"
         os.environ["FORGEBENCH_HARBOR"] = harbor
-        repo, intel, discovery, tasks, exports, jobs = map(str, (run / n for n in ("click", "intel", "discover", "tasks", "exports", "jobs")))
+        repo, intel, discovery, tasks, exports, jobs = map(str, (run / n for n in ("click", "analysis/click", "discover", "tasks", "exports", "jobs")))
         command("clone", "git", "clone", "--no-checkout", "https://github.com/pallets/click.git", repo)
         command("pin-click", "git", "-C", repo, "checkout", "--detach", REF)
         check("input-sha", command("click-revision", "git", "-C", repo, "rev-parse", "HEAD") == REF)
