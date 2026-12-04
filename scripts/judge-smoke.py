@@ -41,13 +41,32 @@ def trial_result(trial, expected):
 
 
 def view(title, result):
+    rows = []
+    for case, trial in result.get("trials", {}).items():
+        actual = trial["actual"]
+        counts = trial["counts"]
+        cells = (
+            case, trial["expected"], actual if actual is not None else "Unavailable",
+            f"{counts[2]:,} / {counts[3]:,}" if counts else "Unavailable",
+            trial["status"],
+        )
+        rows.append("<tr>" + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells) + "</tr>")
+    results = (
+        '<section tabindex="0" aria-label="Trial results"><table><thead><tr>'
+        '<th scope="col">Trial</th><th scope="col">Expected</th><th scope="col">Actual</th>'
+        '<th scope="col">Regressions passed</th><th scope="col">Status</th>'
+        '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></section>'
+        if rows else "<p>No trial scores are available for this attempt.</p>"
+    )
     return ('<!doctype html><html lang="en"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
             '<style>body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:56rem}'
-            'pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>'
+            'pre{white-space:pre-wrap;overflow-wrap:anywhere}section{overflow:auto}'
+            'th,td{text-align:left;padding:.5rem;border-bottom:1px solid #ccc}</style>'
             f'<title>{html.escape(title)}</title><h1>{html.escape(title)}</h1>'
-            f'<pre>{html.escape(json.dumps(result, indent=2))}</pre></html>')
+            f'<p>Status: {html.escape(result.get("status", "unknown"))}</p>{results}'
+            f'<details><summary>Run receipt</summary><pre>{html.escape(json.dumps(result, indent=2))}</pre></details></html>')
 
 
 def main():
