@@ -41,6 +41,24 @@ def trial_result(trial, expected):
             ) and counts[2] == counts[3] else "failed" if complete else "inconclusive"}
 
 
+def failure_message(result):
+    stage = result.get("failure_stage")
+    if stage == "free-space":
+        required = result["required_free_bytes"]
+        volumes = result["free_bytes"]
+        shortages = [f"{name}: {(required - free) / 1024**3:.2f} GiB more"
+                     for name, free in volumes.items() if free < required]
+        return "Storage preflight stopped the run. Free space needed — " + ", ".join(shortages) + "."
+    statuses = {trial["status"] for trial in result.get("trials", {}).values()}
+    if "inconclusive" in statuses:
+        return "At least one trial produced no usable score. Inspect the Harbor logs and raw report."
+    if "failed" in statuses:
+        return "A trial differed from the expected score or test counts. Inspect the trial table and raw report."
+    if stage:
+        return f"The {stage} stage stopped the run. Check its log in the run directory."
+    return ""
+
+
 def view(title, result):
     rows = []
     for case, trial in result.get("trials", {}).items():
@@ -66,7 +84,8 @@ def view(title, result):
             'pre{white-space:pre-wrap;overflow-wrap:anywhere}section{overflow:auto}'
             'th,td{text-align:left;padding:.5rem;border-bottom:1px solid #ccc}</style>'
             f'<title>{html.escape(title)}</title><h1>{html.escape(title)}</h1>'
-            f'<p>Status: {html.escape(result.get("status", "unknown"))}</p>{results}'
+            f'<p>Status: {html.escape(result.get("status", "unknown"))}</p>'
+            f'<p>{html.escape(failure_message(result))}</p>{results}'
             f'<details><summary>Run receipt</summary><pre>{html.escape(json.dumps(result, indent=2))}</pre></details></html>')
 
 
@@ -86,6 +105,7 @@ def main():
         result["stages"][stage] = "passed" if condition else "failed"
         print(f"{stage}: {result['stages'][stage]}", flush=True)
         if not condition:
+            result["failure_stage"] = stage
             raise ValueError(stage)
 
     def command(stage, *argv):
