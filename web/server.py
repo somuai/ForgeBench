@@ -58,6 +58,11 @@ def preflight() -> tuple[bool, str]:
     except OSError:
         return False, "Internal free space could not be checked."
     try:
+        if shutil.disk_usage(SSD).free < 7 * 1024 ** 3:
+            return False, "At least 7 GiB of dashboard workspace free space is required."
+    except OSError:
+        return False, "Dashboard workspace free space could not be checked."
+    try:
         if os.statvfs(SSD).f_flag & os.ST_RDONLY:
             return False, "The ForgeBenchRuns volume is read-only; use captured evidence."
     except OSError:
