@@ -20,3 +20,11 @@ def test_your_run_view_escapes_text():
     assert "<script>" not in rendered
     assert "&lt;script&gt;" in rendered
     assert "Captured audit" not in rendered
+
+
+def test_malformed_trial_has_no_score():
+    parse = smoke["trial_result"]
+    for record in ([], "bad", {"grade": 10}, {"grade": {"feature": ["bad"]}}):
+        assert parse(record, 0) == {
+            "expected": 0, "actual": None, "counts": None, "status": "inconclusive",
+        }

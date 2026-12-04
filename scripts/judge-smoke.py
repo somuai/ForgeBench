@@ -20,10 +20,14 @@ def digest(path):
 
 
 def trial_result(trial, expected):
-    grade = trial.get("grade") or {}
+    trial = trial if isinstance(trial, dict) else {}
+    grade = trial.get("grade")
+    grade = grade if isinstance(grade, dict) else {}
     reward = trial.get("reward")
-    feature = grade.get("feature") or {}
-    regression = grade.get("regression") or {}
+    feature = grade.get("feature")
+    regression = grade.get("regression")
+    feature = feature if isinstance(feature, dict) else {}
+    regression = regression if isinstance(regression, dict) else {}
     counts = [feature.get("passed"), feature.get("total"),
               regression.get("passed"), regression.get("total"), grade.get("tests_reported")]
     complete = (
