@@ -40,7 +40,7 @@ The [release preflight](docs/competition/release-preflight.md), [organizer contr
 
 ## Judge quick check
 
-Open [Captured audit](web/captured-console.html) directly from your checkout in a browser. It works offline from the bundled Click summary. The table shows the earlier controlled trials.
+Open [Captured audit](web/captured-console.html) directly from your checkout in a browser. It works offline and contains a fixed table of the earlier controlled trials; the separately bundled Click summary is used by the local dashboard.
 
 To generate and score Echo on your machine, run this from the root of the clean checkout at the exact SHA provided with the handoff. Substitute that full SHA:
 
@@ -50,7 +50,7 @@ python3 scripts/judge-smoke.py --release FULL_HANDOFF_SHA --out ../judge-output
 
 Choose an output directory outside the checkout, or replace `../judge-output` with an absolute path to such a directory. Docker must be able to bind-mount that directory. With Docker Desktop, check that the selected volume is available to Docker before starting. Each attempt creates a new run directory and puts scratch, dependency files, outputs and logs under it. It needs Python 3.12+, Git, uv, Linux Docker and at least 7 GiB free on both the system and output volumes. The bootstrap installs Python 3.13 environments and may need network access for dependencies and images. The Track 1 validator runs the reference, unchanged baseline and both Echo semantic controls.
 
-Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 2), with named feature, regression and reported test counters. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
+Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 1), with named feature, regression and reported test counters. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
 
 ## Quickstart
 
