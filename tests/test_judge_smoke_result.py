@@ -6,7 +6,7 @@ smoke = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/judge-
 
 def test_nop_zero_is_distinct_from_missing_and_infrastructure():
     parse = smoke["trial_result"]
-    trial = {"reward": 0, "grade": {"infrastructure_failure": False,
+    trial = {"reward": 0, "grade": {"reward": 0, "infrastructure_failure": False,
              "feature": {"passed": 0, "total": 2},
              "regression": {"passed": 2434, "total": 2434}, "tests_reported": 2461}}
     assert parse(trial, 0)["status"] == "passed"
