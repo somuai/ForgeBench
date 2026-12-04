@@ -50,7 +50,7 @@ python3 scripts/judge-smoke.py --release FULL_HANDOFF_SHA --out ../judge-output
 
 Choose an output directory outside the checkout, or replace `../judge-output` with an absolute path to such a directory. Each attempt creates a new run directory. It needs Python 3.12+, Git, uv, Linux Docker and at least 7 GiB free on both the system and output volumes. The bootstrap installs Python 3.13 environments and may need network access for dependencies and images. The Track 1 validator runs the reference, unchanged baseline and both Echo semantic controls.
 
-Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 1). Counts are ordered as feature passes, required feature cases, regression passes, required regressions and tests reported. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
+Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 2), with named feature, regression and reported test counters. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
 
 ## Quickstart
 

@@ -34,7 +34,8 @@ def trial_result(trial, expected):
         and counts[4] >= sum((counts[1], counts[3]))
     )
     return {"expected": expected, "actual": reward if complete else None,
-            "counts": counts if complete else None,
+            "counts": dict(zip(("feature_passed", "feature_required", "regression_passed",
+                                "regression_required", "tests_reported"), counts)) if complete else None,
             "status": "passed" if complete and reward == expected and (
                 expected == 0 and counts[0] == 0 or expected == 1 and counts[0] == 2
             ) and counts[2] == counts[3] else "failed" if complete else "inconclusive"}
@@ -47,7 +48,7 @@ def view(title, result):
         counts = trial["counts"]
         cells = (
             case, trial["expected"], actual if actual is not None else "Unavailable",
-            f"{counts[2]:,} / {counts[3]:,}" if counts else "Unavailable",
+            f"{counts['regression_passed']:,} / {counts['regression_required']:,}" if counts else "Unavailable",
             trial["status"],
         )
         rows.append("<tr>" + "".join(f"<td>{html.escape(str(cell))}</td>" for cell in cells) + "</tr>")
@@ -102,7 +103,11 @@ def main():
         result["release_sha"] = sha
         engine = command("docker", "docker", "version", "--format", "{{.Server.Os}}/{{.Server.Arch}}")
         check("linux-engine", engine.startswith("linux/"))
-        check("free-space", min(shutil.disk_usage(p).free for p in (Path("/"), run)) >= MIN_FREE)
+        result["docker_engine"] = engine
+        result["free_bytes"] = {"system": shutil.disk_usage("/").free,
+                                "output": shutil.disk_usage(run).free}
+        result["required_free_bytes"] = MIN_FREE
+        check("free-space", min(result["free_bytes"].values()) >= MIN_FREE)
         scratch = run / "tmp"
         scratch.mkdir()
         os.environ.update(TMPDIR=str(scratch), FORGEBENCH_TMP=str(scratch), UV_CACHE_DIR=str(run / "uv-cache"))
@@ -144,6 +149,7 @@ def main():
     finally:
         (run / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         (run / "result.html").write_text(view("ForgeBench · Your run", result), encoding="utf-8")
+        print(f"Report: {run.resolve() / 'result.html'}")
     return 0 if result["status"] == "passed" else 1
 
 
