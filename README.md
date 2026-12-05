@@ -2,9 +2,9 @@
 
 **A CLI for turning supported, pinned software repositories into testable coding tasks.** ForgeBench analyzes a repository, nominates candidate behaviors, generates a task specification, reference patch and tests, then exports tasks to Harbor for controlled validation.
 
-[Quickstart](#quickstart) · [Architecture](#architecture) · [Results and evidence](#results-and-evidence) · [Limitations](#limitations) · [Documentation](#documentation)
+[Judge quick check](#judge-quick-check) · [Developer quickstart](#quickstart) · [Architecture](#architecture) · [Results and evidence](#results-and-evidence) · [Limitations](#limitations) · [Documentation](#documentation)
 
-> **Release status:** five Click tasks have technical evidence; the judge-facing release is not yet frozen. The dashboard shows captured results, not live benchmark execution. Do not infer judge readiness from a successful local build.
+> **Innodata India · Track 1:** [Download the five verified Click packages](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2). This release is pinned to ForgeBench commit `5492b4435ada1eb1218579e18c4150598a776f11` and includes task archives, checksums, notices and replay instructions. The judge release is independent of later edits to this README.
 
 ## What ForgeBench does
 
@@ -26,31 +26,32 @@ The organizer workflow exercised here uses [Click 8.5.1](https://github.com/pall
 
 ## Results and evidence
 
-| Measure | Captured result | Scope |
-|---|---:|---|
-| Distinct Click packages technically verified | 5 of 5 | Official pinned input; judge-ready handoff remains open |
-| Audited Harbor trials | 21 | 17 reused for byte-identical exports; four fresh on the corrected ISO export |
-| Reference / no-op | 5 score 1 / 5 score 0 | Controlled implementations |
-| Known-wrong controls | 11 below 1 | Three scored 0.5; the others scored 0 |
-| Infrastructure errors | 0 | In the audited trial set |
+| Evidence | Result | What it verifies |
+|---|---|---|
+| [Public archive replay](https://github.com/somuai/ForgeBench/actions/runs/47457353792) | **5/5 packages; 10/10 trials** | Fresh Ubuntu Docker runners downloaded the release archives, checked their SHA-256 hashes, and ran Harbor 0.25.0. All five references scored 1 and all five no-ops scored 0. Every trial preserved 2,434/2,434 required regressions. |
+| [Local validation of reviewed copies](https://github.com/somuai/ForgeBench/releases/download/click-track1-2026-12-05-v2/AUDIT.json) | **21 trials** | Five references scored 1, five no-ops scored 0, and all 11 deliberately wrong implementations scored below 1. No trial exceptions. These are separate from the Linux replay. |
+| Clean-checkout Echo smoke | **Passed on macOS with Linux ARM64 Docker** | The documented command regenerated Echo from source at the pinned revision and wrote a local HTML and JSON report. |
 
-Each trial reported 2,461 cases, including 25 upstream platform skips. The Echo `ignore-no-newline` control had 1,971 regression passes versus 2,434 for its reference: a decrease of 463, with reward 0. A separate FlashNotes package is private rehearsal evidence, not an official Click sample. Historical project results are retained in [the earlier README](docs/competition/historical-readme-dec4.md); they are not claimed as verification of this release.
-
-The [release preflight](docs/competition/release-preflight.md), [organizer contract](docs/competition/india-kit.md) and [engineering audit](docs/competition/engineering-audit.md) explain provenance, test coverage and open handoff gates. The local source candidate and evidence need a final revision-to-artifact reconciliation before publication or submission.
+In the local audit, the Echo `ignore-no-newline` control broke 463 required regression checks and scored 0. The bundled dashboard shows a historical captured audit, not the independent Linux replay or a live execution. FlashNotes is private rehearsal evidence and does not count toward the five Click tasks.
 
 ## Judge quick check
 
-Open [Captured audit](web/captured-console.html) directly from your checkout in a browser. It works offline and contains a fixed table of the earlier controlled trials; the separately bundled Click summary is used by the local dashboard.
+**Fastest path:** use the [release download and replay instructions](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) to inspect or grade the already generated packages with Harbor. Check `SHA256SUMS` before extracting an archive.
 
-To generate and score Echo on your machine, run this from the root of the clean checkout at the exact SHA provided with the handoff. Substitute that full SHA:
+**Generate and validate Echo from scratch:** start in a directory where Git can create a new checkout.
 
 ```sh
-python3 scripts/judge-smoke.py --release FULL_HANDOFF_SHA --out ../judge-output
+git clone https://github.com/somuai/ForgeBench.git
+cd ForgeBench
+git checkout --detach click-track1-2026-12-05-v2
+python3 scripts/judge-smoke.py --release 5492b4435ada1eb1218579e18c4150598a776f11 --out ../judge-output
 ```
+
+The checkout at the release tag may have older README wording. Use the commands above and the release page; do not substitute the current default-branch SHA.
 
 Choose an output directory outside the checkout, or replace `../judge-output` with an absolute path to such a directory. Docker must be able to bind-mount that directory. With Docker Desktop, check that the selected volume is available to Docker before starting. Each attempt creates a new run directory and puts scratch, dependency files, outputs and logs under it. It needs Python 3.12+, Git, uv, Linux Docker and at least 7 GiB free on both the system and output volumes. The bootstrap installs Python 3.13 environments and may need network access for dependencies and images. The Track 1 validator runs the reference, unchanged baseline and both Echo semantic controls.
 
-Open `result.html` in that run directory for **Your run**. The same values are in `result.json` (schema version 1), with named feature, regression and reported test counters. Use the per-stage logs and raw Harbor report for diagnosis. Missing or inconclusive measurements have no score. The full five-task workflow is below.
+Open `result.html` in that run directory for **Your run**. The reference and no-op scores and counts are also in `result.json`; the raw Harbor report includes the two known-wrong controls. If Docker is unavailable, open [Captured audit](web/captured-console.html) from your checkout in a browser. It is an offline view of earlier results, not your run.
 
 ## Quickstart
 
@@ -114,7 +115,7 @@ done
 "$fb" harbor validate "$run/harbor-tasks" --packages "$run/tasks" --jobs "$run/harbor-jobs"
 ```
 
-The output directory contains the analysis, candidate list, generated task packages, Harbor exports and job records. Inspect the validation report and raw trial results; a missing reward, timeout or infrastructure error is not a successful test. The historical clean bootstrap was verified through discovery and re-export on a Mac with a Linux ARM64 engine; an independent judge host has not been tested. The full command above has not been rerun on this README-only revision.
+The output directory contains the analysis, candidate list, generated task packages, Harbor exports and job records. Inspect the validation report and raw trial results; a missing reward, timeout or infrastructure error is not a successful test. The independent Linux check replayed the downloaded release archives; it did not regenerate all five on those runners. The clean-checkout smoke verified end-to-end generation for Echo on macOS.
 
 ## Captured evidence dashboard
 
@@ -124,7 +125,7 @@ The [local dashboard](web/README.md) uses OpenUI components to inspect known, ha
 
 - Task generation uses profile-specific recipes and source anchors; arbitrary repositories are not guaranteed to work. Static analysis can report unresolved calls or conditional framework behavior.
 - The tested verifier shares a runtime between submitted code and pytest; adversarial verifier integrity and broad untrusted-build isolation have not been established.
-- The recorded trials use reference, unchanged and scripted controls. Real-agent difficulty calibration and a judge-host replay remain unverified.
+- The recorded trials use reference, unchanged and scripted controls. The five-archive Linux replay covers reference and no-op behavior. Real-agent difficulty calibration and full five-task Linux regeneration remain unverified.
 - Hosted Jenkins, GitLab CI and a SonarQube quality gate are not established by local checks. CI results must be reported for their exact revision and runner.
 - The captured dashboard is not a live run and does not by itself establish release or judge access.
 
@@ -136,4 +137,4 @@ The [local dashboard](web/README.md) uses OpenUI components to inspect known, ha
 - [Repository intelligence](docs/intel/README.md) · [Discovery](docs/discover/README.md) · [Task generation](docs/tasks/README.md) · [Harbor export](docs/harbor/README.md)
 - [Recording run-of-show](docs/competition/recording-run-of-show.md) · [Historical project README](docs/competition/historical-readme-dec4.md)
 
-ForgeBench's license and upstream notices are included in the repository and task packages. Confirm the exact distribution scope and retain those notices in any release.
+The five public task packages retain Click’s upstream license and attribution. See the release notes for the exact distribution scope.
