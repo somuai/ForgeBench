@@ -138,6 +138,10 @@ The output directory contains the analysis, candidate list, generated task packa
 
 ## Judge dashboard
 
+![ForgeBench dashboard showing the captured Click audit: five tasks, 21 trials, and reward charts](docs/competition/assets/forgebench-dashboard.jpg)
+
+*The Captured audit overview shows saved Harbor results, not a live run.*
+
 The [local dashboard](web/README.md) has two evidence views. **Captured audit** displays the five-task snapshot and the separate Echo control that broke 463 regression checks. **Your run** opens a terminal receipt selected by the reviewer. Importing it does not upload the file, start Docker, or recompute scores. The bundled [saved Echo receipt](web/data/examples/echo-release-result.json) is a redacted excerpt for a Docker-free walkthrough; it is not a new run.
 
 
