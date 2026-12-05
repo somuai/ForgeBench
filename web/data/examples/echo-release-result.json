@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "your-run",
+  "run_id": "echo-6sgqtohs",
+  "release_sha": "5492b4435ada1eb1218579e18c4150598a776f11",
+  "input_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "harbor_version": "0.25.0",
+  "status": "passed",
+  "trials": {
+    "oracle": {
+      "expected": 1,
+      "actual": 1.0,
+      "counts": {
+        "feature_passed": 2,
+        "feature_required": 2,
+        "regression_passed": 2434,
+        "regression_required": 2434,
+        "tests_reported": 2461
+      },
+      "status": "passed"
+    },
+    "nop": {
+      "expected": 0,
+      "actual": 0.0,
+      "counts": {
+        "feature_passed": 0,
+        "feature_required": 2,
+        "regression_passed": 2434,
+        "regression_required": 2434,
+        "tests_reported": 2461
+      },
+      "status": "passed"
+    }
+  },
+  "stages": {
+    "harbor-trials": "passed",
+    "scores": "passed"
+  }
+}

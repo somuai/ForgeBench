@@ -2,9 +2,26 @@
 
 **A CLI for turning supported, pinned software repositories into testable coding tasks.** ForgeBench analyzes a repository, nominates candidate behaviors, generates a task specification, reference patch and tests, then exports tasks to Harbor for controlled validation.
 
-[Judge quick check](#judge-quick-check) · [Developer quickstart](#quickstart) · [Architecture](#architecture) · [Results and evidence](#results-and-evidence) · [Limitations](#limitations) · [Documentation](#documentation)
+## Start here
 
-> **Innodata India · Track 1:** [Download the five verified Click packages](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2). This release is pinned to ForgeBench commit `5492b4435ada1eb1218579e18c4150598a776f11` and includes task archives, checksums, notices and replay instructions. The judge release is independent of later edits to this README.
+**Innodata India, Track 1.** Five distinct coding tasks from Click 8.5.1, graded with Harbor 0.25.0. This `main` branch is the judge front door. The independently tested [package release](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) stays pinned to `5492b44`; the dashboard import and documentation on `main` do not change those packages.
+
+| If you want to… | Go here |
+|---|---|
+| Inspect or rerun the five tasks | [Download the packages, notices, audit and checksums](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) |
+| See a result without Docker | [Start the dashboard and load the saved Echo receipt](web/README.md#quick-start-for-judges) |
+| Generate Echo on your machine | [Run the pinned CLI smoke test](#judge-quick-check) |
+| Check the evidence | [Independent 10-trial Linux replay](https://github.com/somuai/ForgeBench/actions/runs/47457353792) · [Results and evidence](#results-and-evidence) |
+
+![ForgeBench diagram: the terminal writes result.json, then a reviewer opens it in the local dashboard](docs/competition/assets/judge-workflow.svg)
+
+To download and verify every public package with one command from this branch:
+
+```sh
+sh scripts/fetch-judge-packages.sh ../judge-packages
+```
+
+This verifies the files without extracting them or starting Docker. Choose a new output directory. The [release page](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) has the manual download and Harbor replay instructions.
 
 ## What ForgeBench does
 
@@ -38,12 +55,11 @@ In the local audit, the Echo `ignore-no-newline` control broke 463 required regr
 
 **Fastest path:** use the [release download and replay instructions](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) to inspect or grade the already generated packages with Harbor. Check `SHA256SUMS` before extracting an archive.
 
-**Generate and validate Echo from scratch:** start in a directory where Git can create a new checkout.
+**Generate and validate Echo from scratch:** use a separate checkout so this `main` branch remains available for the dashboard.
 
 ```sh
-git clone https://github.com/somuai/ForgeBench.git
-cd ForgeBench
-git checkout --detach click-track1-2026-12-05-v2
+git clone --branch click-track1-2026-12-05-v2 --single-branch https://github.com/somuai/ForgeBench.git ForgeBench-release
+cd ForgeBench-release
 python3 scripts/judge-smoke.py --release 5492b4435ada1eb1218579e18c4150598a776f11 --out ../judge-output
 ```
 
@@ -51,7 +67,7 @@ The checkout at the release tag may have older README wording. Use the commands 
 
 Choose an output directory outside the checkout, or replace `../judge-output` with an absolute path to such a directory. Docker must be able to bind-mount that directory. With Docker Desktop, check that the selected volume is available to Docker before starting. Each attempt creates a new run directory and puts scratch, dependency files, outputs and logs under it. It needs Python 3.12+, Git, uv, Linux Docker and at least 7 GiB free on both the system and output volumes. The bootstrap installs Python 3.13 environments and may need network access for dependencies and images. The Track 1 validator runs the reference, unchanged baseline and both Echo semantic controls.
 
-Open `result.html` in that run directory for **Your run**. The reference and no-op scores and counts are also in `result.json`; the raw Harbor report includes the two known-wrong controls. If Docker is unavailable, open [Captured audit](web/captured-console.html) from your checkout in a browser. It is an offline view of earlier results, not your run.
+Open `result.html` in that run directory, or load its `result.json` into **Your run** in the [full dashboard on main](web/README.md). The receipt shows reference and no-op scores and counts; the raw Harbor report includes the two known-wrong controls. If Docker is unavailable, open [Captured audit](web/captured-console.html) from your checkout in a browser. It is an offline view of earlier results, not your run.
 
 ## Quickstart
 
@@ -117,9 +133,10 @@ done
 
 The output directory contains the analysis, candidate list, generated task packages, Harbor exports and job records. Inspect the validation report and raw trial results; a missing reward, timeout or infrastructure error is not a successful test. The independent Linux check replayed the downloaded release archives; it did not regenerate all five on those runners. The clean-checkout smoke verified end-to-end generation for Echo on macOS.
 
-## Captured evidence dashboard
+## Judge dashboard
 
-The [local dashboard](web/README.md) uses OpenUI components to inspect known, hash-checked captured evidence. It runs on loopback and labels saved results as captured, not live. A path-free summary is included for local viewing; the original audit is not bundled. Use `--audit` to point the server to an authorized local copy of the original. Both files must pass their own trusted hash checks. The local interface is a prototype; full visual and interaction parity remain unverified. The CLI remains the task-generation engine.
+The [local dashboard](web/README.md) has two evidence views. **Captured audit** displays the five-task snapshot and the separate Echo control that broke 463 regression checks. **Your run** opens a terminal receipt selected by the reviewer. Importing it does not upload the file, start Docker, or recompute scores. The bundled [saved Echo receipt](web/data/examples/echo-release-result.json) is a redacted excerpt for a Docker-free walkthrough; it is not a new run.
+
 
 ## Limitations
 

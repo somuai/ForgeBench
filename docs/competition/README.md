@@ -1,7 +1,14 @@
 # ForgeBench: competition documentation
 
-ForgeBench turns an existing software repository into realistic, verifiable feature-development tasks and
-exports them as Harbor tasks. It runs without model calls: every stage is rule-based and checked.
+Start at the [judge README](../../README.md). Use these links for the current Track 1 handoff:
+
+- [Five runnable Click packages, licenses and audit](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2)
+- [Independent Docker replay results](https://github.com/somuai/ForgeBench/actions/runs/47457353792)
+- [Full dashboard and saved Echo receipt](../../web/README.md#quick-start-for-judges)
+- [Workflow diagram](assets/judge-workflow.svg)
+- [Pinned Click workflow and organizer contract](india-kit.md). This records earlier development history; use the public release for the final artifacts and results.
+
+## Development references
 
 | Document | What it covers |
 |---|---|

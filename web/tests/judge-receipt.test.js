@@ -53,3 +53,10 @@ test('extra receipt fields, hashes and local paths are not exposed', () => {
   x.trials.oracle.path='/tmp/private';
   assert.doesNotMatch(JSON.stringify(parseJudgeReceipt(JSON.stringify(x))), /private|secret/);
 });
+
+test('the redacted judge example imports with exact observed scores', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const captured = new URL('../data/examples/echo-release-result.json', import.meta.url);
+  const r = parseJudgeReceipt(await readFile(captured, 'utf8'));
+  assert.deepEqual(r.trials.map(t=>[t.reward,t.regressionPassed]),[[1,2434],[0,2434]]);
+});
