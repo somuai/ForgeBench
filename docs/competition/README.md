@@ -2,6 +2,7 @@
 
 Start at the [judge README](../../README.md). Use these links for the current Track 1 handoff:
 
+- [Track 1 technical report, grading matrix and evidence](track1-technical-report.md)
 - [Five runnable Click packages, licenses and audit](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2)
 - [Independent Docker replay results](https://github.com/somuai/ForgeBench/actions/runs/47457353792)
 - [Full dashboard and saved Echo receipt](../../web/README.md#quick-start-for-judges)
@@ -12,7 +13,7 @@ Start at the [judge README](../../README.md). Use these links for the current Tr
 
 | Document | What it covers |
 |---|---|
-| [technical-report.md](technical-report.md) | Final technical report: problem, approach, results, limitations, in one place |
+| [technical-report.md](technical-report.md) | Historical Phase 7 report; not the official five-task Click results |
 | [architecture.md](architecture.md) | System architecture: stages, data contracts, extension points, code map |
 | [methodology.md](methodology.md) | Technical, repository-intelligence, task-generation and validation methodology |
 | [results.md](results.md) | Measured evaluation results, each with its source artefact |

@@ -13,6 +13,7 @@ The key test is whether the grader can tell a real fix from a plausible mistake.
 | Inspect or rerun the five tasks | [Download the packages, notices, audit and checksums](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2) |
 | See a result without Docker | [Start the dashboard and load the saved Echo receipt](web/README.md#quick-start-for-judges) |
 | Generate Echo on your machine | [Run the pinned CLI smoke test](#judge-quick-check) |
+| Read the Track 1 technical report | [Organizer requirements, validation matrix and evidence](docs/competition/track1-technical-report.md) |
 | Check the evidence | [Independent 10-trial Linux replay](https://github.com/somuai/ForgeBench/actions/runs/47457353792) · [Results and evidence](#results-and-evidence) |
 
 ![ForgeBench architecture: pinned source through analysis, supported generation, Harbor trials and captured evidence](docs/competition/assets/forgebench-architecture.svg)
