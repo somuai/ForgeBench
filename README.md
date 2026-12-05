@@ -1,6 +1,8 @@
 # ForgeBench
 
-**A CLI for turning supported, pinned software repositories into testable coding tasks.** ForgeBench analyzes a repository, nominates candidate behaviors, generates a task specification, reference patch and tests, then exports tasks to Harbor for controlled validation.
+**ForgeBench builds and validates benchmark tasks for coding agents.** Given a supported repository at a fixed commit, it proposes a change and packages the task specification, a correct reference patch, and tests for both the new behavior and existing behavior. The result is a runnable Harbor package that someone else can grade, not just a generated prompt.
+
+The key test is whether the grader can tell a real fix from a plausible mistake. ForgeBench runs the reference, the unchanged code, and deliberately wrong implementations. It records the scores and regression counts so reviewers can see what passed and why. The verified workflow in this release is pinned Click.
 
 ## Start here
 
@@ -25,7 +27,7 @@ This verifies the files without extracting them or starting Docker. Choose a new
 
 ## What ForgeBench does
 
-Given a repository URL or local checkout and an exact commit, the CLI creates a structural analysis and candidate list. A compatible profile can then produce a task package with instructions, a reference implementation, feature tests and regression checks. A quality gate checks the generated work before Harbor export. Unsupported profiles, missing anchors and failed checks are recorded as declines or failures rather than silently counted as accepted tasks.
+The CLI analyzes the pinned checkout and selects changes a supported adapter can implement and test. Before export, it checks that the reference satisfies the new behavior and preserves the required regressions. If the adapter cannot find the expected code anchors or a task fails the quality gate, that task does not count as accepted. Harbor then grades the exported package. An infrastructure error is reported separately from a valid zero score.
 
 The organizer workflow exercised here uses [Click 8.5.1](https://github.com/pallets/click) at commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` and Harbor **0.25.0**. Its five distinct behaviors concern parameter provenance, echo terminators, grouped help, ISO date-time parsing and confirmation retries. Analysis supports additional languages and frameworks; that does not mean task generation works for every repository. See [limitations](docs/competition/limitations.md).
 
