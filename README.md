@@ -13,7 +13,7 @@
 | Generate Echo on your machine | [Run the pinned CLI smoke test](#judge-quick-check) |
 | Check the evidence | [Independent 10-trial Linux replay](https://github.com/somuai/ForgeBench/actions/runs/47457353792) · [Results and evidence](#results-and-evidence) |
 
-![ForgeBench diagram: the terminal writes result.json, then a reviewer opens it in the local dashboard](docs/competition/assets/judge-workflow.svg)
+![ForgeBench architecture: pinned source through analysis, supported generation, Harbor trials and captured evidence](docs/competition/assets/forgebench-architecture.svg)
 
 To download and verify every public package with one command from this branch:
 
@@ -31,7 +31,7 @@ The organizer workflow exercised here uses [Click 8.5.1](https://github.com/pall
 
 ## Architecture
 
-![ForgeBench architecture: pinned source through analysis, supported generation, Harbor trials and captured evidence](docs/competition/assets/forgebench-architecture.svg)
+The [workflow diagram above](#start-here) shows the pipeline from the pinned input to the saved evidence.
 
 1. **Pin and analyze:** resolve a commit and produce a versioned manifest with repository and test evidence.
 2. **Nominate and preflight:** rank candidates and check whether an adapter supports their language, layout and source anchors.

@@ -5,7 +5,7 @@ Start at the [judge README](../../README.md). Use these links for the current Tr
 - [Five runnable Click packages, licenses and audit](https://github.com/somuai/ForgeBench/releases/tag/click-track1-2026-12-05-v2)
 - [Independent Docker replay results](https://github.com/somuai/ForgeBench/actions/runs/47457353792)
 - [Full dashboard and saved Echo receipt](../../web/README.md#quick-start-for-judges)
-- [Workflow diagram](assets/judge-workflow.svg)
+- [Workflow diagram](assets/forgebench-architecture.svg)
 - [Pinned Click workflow and organizer contract](india-kit.md). This records earlier development history; use the public release for the final artifacts and results.
 
 ## Development references
