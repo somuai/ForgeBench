@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 task="${FORGEBENCH_TASK:?Specify a task from the release matrix}"
-base=https://github.com/somuai/ForgeBench/releases/download/click-track1-2026-12-05
+base=https://github.com/somuai/ForgeBench/releases/download/click-track1-2026-12-05-v2
 root="$(mktemp -d "${RUNNER_TEMP:-/tmp}/forgebench-release-replay.XXXXXXXX")"
 checksum="$PWD/scripts/release/click-track1-checksums.txt"
 cd "$root"
